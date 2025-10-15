@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recycle Helper App</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    margin: 0;
+    color: #2e7d32;
+  }
+  header {
+    background-color: #388e3c;
+    color: white;
+    text-align: center;
+    padding: 15px;
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    background-color: #a5d6a7;
+    padding: 10px;
+  }
+  nav button {
+    background: #388e3c;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  nav button:hover {
+    background: #1b5e20;
+  }
+  section {
+    display: none;
+    padding: 20px;
+    text-align: center;
+  }
+  section.active {
+    display: block;
+  }
+  input, button {
+    padding: 10px;
+    font-size: 16px;
+    margin: 5px;
+  }
+  #suggestions {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    max-width: 300px;
+    margin: 0 auto;
+    text-align: left;
+    position: relative;
+  }
+  #suggestions div {
+    padding: 8px;
+    cursor: pointer;
+  }
+  #suggestions div:hover {
+    background-color: #c8e6c9;
+  }
+  #result {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  ul {
+    text-align: left;
+    display: inline-block;
+  }
+  footer {
+    background: #c8e6c9;
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>♻️ Recycle Helper App</h1>
+  <p>Be smart. Be green. Recycle right!</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('check')">Check Item</button>
+  <button onclick="showPage('tips')">Tips</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h2>Welcome to Recycle Helper!</h2>
+  <p>This app helps you know if an item can be recycled and gives eco-friendly recycling tips.</p>
+</section>
+
+<!-- CHECK ITEM -->
+<section id="check">
+  <h2>Is It Recyclable?</h2>
+  <input type="text" id="itemInput" placeholder="Enter an item (e.g., plastic bottle)" oninput="showSuggestions()">
+  <div id="suggestions"></div>
+  <button onclick="checkItem()">Check</button>
+  <p id="result"></p>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <h2>Recycling Tips</h2>
+  <ul>
+    <li>Rinse bottles and containers before recycling.</li>
+    <li>Separate paper, plastic, metal, and glass.</li>
+    <li>Do not recycle contaminated or greasy containers.</li>
+    <li>Reuse items whenever possible.</li>
+    <li>Check your local recycling center guidelines.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>© 2025 Recycle Helper App | Created by CSE Students</p>
+</footer>
+
+<script>
+  // Navigation between pages
+  function showPage(id) {
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // Known recyclable items
+  const recyclableItems = [
+    "plastic bottle", "cardboard", "newspaper", "glass bottle", "metal", "glass", "tin", "rubber",
+    "aluminum can", "paper", "tin can", "magazine", "metal lid", "plastic", "copper wire"
+  ];
+
+  // Known non-recyclable items
+  const nonRecyclableItems = [
+    "styrofoam", "food waste", "plastic bag", "chip packet", "bulb", "battery", "marble", "crystal",
+    "tissue", "diaper", "used napkin", "foam cup", "fome", "aluminium foil", "wax", "cd", "dvd"
+  ];
+
+  // Combined item list for suggestions
+  const allItems = [...new Set([...recyclableItems, ...nonRecyclableItems])];
+
+  // Show item suggestions while typing
+  function showSuggestions() {
+    const input = document.getElementById('itemInput').value.trim().toLowerCase();
+    const suggestionsDiv = document.getElementById('suggestions');
+    suggestionsDiv.innerHTML = "";
+
+    if (input.length === 0) return;
+
+    const matches = allItems.filter(item => item.startsWith(input));
+    matches.forEach(match => {
+      const div = document.createElement('div');
+      div.textContent = match;
+      div.onclick = () => {
+        document.getElementById('itemInput').value = match;
+        suggestionsDiv.innerHTML = "";
+      };
+      suggestionsDiv.appendChild(div);
+    });
+  }
+
+  // Check item recyclability
+  function checkItem() {
+    const input = document.getElementById('itemInput').value.trim().toLowerCase();
+    const result = document.getElementById('result');
+    document.getElementById('suggestions').innerHTML = "";
+
+    if (!input) {
+      result.textContent = "⚠️ Please enter an item name!";
+      result.style.color = "red";
+      return;
+    }
+
+    if (recyclableItems.includes(input)) {
+      result.textContent = "✅ Yes! This item is recyclable.";
+      result.style.color = "green";
+    } else if (nonRecyclableItems.includes(input)) {
+      result.textContent = "❌ No, this item cannot be recycled.";
+      result.style.color = "red";
+    } else {
+      result.textContent = "🤔 Not sure! Check your local recycling guidelines.";
+      result.style.color = "orange";
+    }
+  }
+</script>
+
+</body>
+</html>
+<a href="https://www.epa.gov/recycle" target="_blank">Learn more about recycling</a>
